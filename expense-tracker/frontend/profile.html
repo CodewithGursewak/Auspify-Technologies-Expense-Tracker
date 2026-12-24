@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Budgets — FinTrack Expense Tracker</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/images/logo.png" alt="FinTrack" />
+        <span>FinTrack</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="/index.html" class="nav-link">Dashboard</a>
+        <a href="/transactions.html" class="nav-link">All Transactions</a>
+        <div class="nav-section-label">Management</div>
+        <a href="/income.html" class="nav-link">Income</a>
+        <a href="/expenses.html" class="nav-link">Expenses</a>
+        <a href="/reports.html" class="nav-link">Financial Reports</a>
+        <div class="nav-section-label">Account</div>
+        <a href="/profile.html" class="nav-link active">Profile &amp; Budgets</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <h1 class="page-title">Profile &amp; Budget Settings</h1>
+        </div>
+        <div class="topbar-right">
+          <a href="/profile.html" class="user-pill">
+            <span id="topbarUserAvatar" class="user-avatar">U</span>
+            <span id="topbarUserName" class="user-name">User</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="reports-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Account Preferences</h2>
+                <p class="card-subtitle">Update your name, currency, and overall monthly budget</p>
+              </div>
+            </div>
+            <form id="profileForm" class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="profName">Full Name</label>
+                <input id="profName" class="form-control" type="text" required />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="profEmail">Email Address</label>
+                <input id="profEmail" class="form-control" type="email" disabled />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profCurrency">Currency</label>
+                <select id="profCurrency" class="form-control">
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="INR">INR (₹)</option>
+                  <option value="CAD">CAD ($)</option>
+                  <option value="AUD">AUD ($)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profBudget">Monthly Budget</label>
+                <input id="profBudget" class="form-control" type="number" step="10" min="0" required />
+              </div>
+              <div class="form-group full" style="flex-direction: row; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">Save Preferences</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Change Password</h2>
+                <p class="card-subtitle">Keep your financial account secure</p>
+              </div>
+            </div>
+            <form id="passwordForm" class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="currPassword">Current Password</label>
+                <input id="currPassword" class="form-control" type="password" required />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="newPassword">New Password</label>
+                <input id="newPassword" class="form-control" type="password" minlength="6" placeholder="Minimum 6 characters" required />
+              </div>
+              <div class="form-group full" style="flex-direction: row; justify-content: flex-end;">
+                <button type="submit" class="btn btn-secondary">Update Password</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="reports-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Set Category Budget</h2>
+                <p class="card-subtitle">Track monthly spending limits per category</p>
+              </div>
+            </div>
+            <form id="budgetForm" class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="budgetCat">Category</label>
+                <select id="budgetCat" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="budgetLimit">Monthly Limit</label>
+                <input id="budgetLimit" class="form-control" type="number" step="10" min="0" placeholder="500" required />
+              </div>
+              <div class="form-group full" style="flex-direction: row; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">Save Category Budget</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Active Category Budgets</h2>
+                <p class="card-subtitle">Configured monthly spending caps</p>
+              </div>
+            </div>
+            <div id="savedBudgetsList" class="recent-list">
+              <div class="empty-state">Loading budgets...</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

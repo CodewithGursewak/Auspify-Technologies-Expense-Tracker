@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — FinTrack Expense Tracker</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-hero">
+      <div class="auth-brand">
+        <img src="/assets/images/logo.png" alt="FinTrack Logo" />
+        <span>FinTrack</span>
+      </div>
+      <div class="auth-hero-body">
+        <h1>Take full control of your income and expenses.</h1>
+        <p>Track daily spending, manage income streams, monitor monthly budgets, and visualize your financial health in one place.</p>
+        <ul class="auth-features">
+          <li>Real-time income &amp; expense ledger with SQLite persistence</li>
+          <li>Interactive monthly cashflow &amp; category breakdown charts</li>
+          <li>Category budgets, CSV export, and secure authentication</li>
+        </ul>
+      </div>
+      <div class="auth-hero-footer">FinTrack Personal Finance Suite</div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to access your financial dashboard.</p>
+
+        <div id="authError" class="auth-error"></div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-control" type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" type="password" id="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Sign In</button>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account? <a href="/register.html">Create one</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

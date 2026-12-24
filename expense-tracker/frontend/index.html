@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — FinTrack Expense Tracker</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/images/logo.png" alt="FinTrack" />
+        <span>FinTrack</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="/index.html" class="nav-link active">Dashboard</a>
+        <a href="/transactions.html" class="nav-link">All Transactions</a>
+        <div class="nav-section-label">Management</div>
+        <a href="/income.html" class="nav-link">Income</a>
+        <a href="/expenses.html" class="nav-link">Expenses</a>
+        <a href="/reports.html" class="nav-link">Financial Reports</a>
+        <div class="nav-section-label">Account</div>
+        <a href="/profile.html" class="nav-link">Profile &amp; Budgets</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <h1 class="page-title">Financial Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <button id="openQuickAdd" class="btn btn-primary btn-sm">+ Quick Add</button>
+          <a href="/profile.html" class="user-pill">
+            <span id="topbarUserAvatar" class="user-avatar">U</span>
+            <span id="topbarUserName" class="user-name">User</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Net Balance</span>
+              <span class="kpi-icon balance">$</span>
+            </div>
+            <div id="kpiBalance" class="kpi-value tabular">$0.00</div>
+            <div id="kpiTotalCount" class="kpi-meta">0 total records</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">This Month Income</span>
+              <span class="kpi-icon income">↑</span>
+            </div>
+            <div id="kpiIncome" class="kpi-value tabular">$0.00</div>
+            <div class="kpi-meta">Current month inflows</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">This Month Expenses</span>
+              <span class="kpi-icon expense">↓</span>
+            </div>
+            <div id="kpiExpense" class="kpi-value tabular">$0.00</div>
+            <div class="kpi-meta">Current month outflows</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Monthly Savings Rate</span>
+              <span class="kpi-icon savings">%</span>
+            </div>
+            <div id="kpiSavings" class="kpi-value tabular">0%</div>
+            <div class="kpi-meta">Income retained this month</div>
+          </div>
+        </section>
+
+        <section class="card budget-banner">
+          <div class="card-header" style="margin-bottom: 4px;">
+            <div>
+              <h2 class="card-title">Monthly Budget Utilization</h2>
+              <p id="budgetLabel" class="card-subtitle">Loading budget status...</p>
+            </div>
+            <a href="/profile.html" class="btn btn-secondary btn-sm">Adjust Budget</a>
+          </div>
+          <div class="budget-bar-track">
+            <div id="budgetBarFill" class="budget-bar-fill" style="width: 0%;"></div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">6-Month Income vs Expenses</h2>
+                <p class="card-subtitle">Monthly cashflow comparison</p>
+              </div>
+              <a href="/reports.html" class="btn btn-secondary btn-sm">Full Reports</a>
+            </div>
+            <div class="chart-box">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Spending by Category</h2>
+                <p class="card-subtitle">Current month breakdown</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Recent Transactions</h2>
+              <p class="card-subtitle">Latest 6 financial records</p>
+            </div>
+            <a href="/transactions.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div id="recentList" class="recent-list">
+            <div class="empty-state">Loading recent transactions...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Add Modal -->
+  <div id="quickModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title">Quick Add Transaction</h3>
+        <button id="closeQuickModal" class="modal-close">&times;</button>
+      </div>
+      <form id="quickForm" class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="quickType">Type</label>
+          <select id="quickType" class="form-control">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="quickAmount">Amount</label>
+          <input id="quickAmount" class="form-control" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="quickTitle">Title / Description</label>
+          <input id="quickTitle" class="form-control" type="text" placeholder="e.g. Grocery shopping" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="quickCategory">Category</label>
+          <select id="quickCategory" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="quickMethod">Payment Method</label>
+          <select id="quickMethod" class="form-control">
+            <option value="Card">Card</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash">Cash</option>
+            <option value="UPI / Wallet">UPI / Wallet</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="quickDate">Date</label>
+          <input id="quickDate" class="form-control" type="date" required />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="quickNotes">Notes (Optional)</label>
+          <input id="quickNotes" class="form-control" type="text" placeholder="Additional details" />
+        </div>
+        <div class="form-group full modal-actions">
+          <button type="button" id="cancelQuickModal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
